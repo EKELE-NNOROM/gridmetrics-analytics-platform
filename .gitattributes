@@ -1,0 +1,2 @@
+# Normalize line endings to LF for cross-platform consistency (Windows, macOS, Linux CI).
+* text=auto eol=lf

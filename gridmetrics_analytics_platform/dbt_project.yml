@@ -1,0 +1,27 @@
+name: gridmetrics
+version: 1.0.0
+config-version: 2
+profile: gridmetrics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  gridmetrics:
+    util:
+      +schema: util
+      +tags: ["util"]
+    silver:
+      +materialized: view
+      +schema: silver
+      +tags: ["silver"]
+    gold:
+      +materialized: table
+      +schema: gold
+      +tags: ["gold", "certified_candidate"]
+    semantic:
+      +schema: semantic
+      +tags: ["semantic"]

@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# optional: local Airflow DAG development
+apache-airflow>=2.8.0,<3.0.0

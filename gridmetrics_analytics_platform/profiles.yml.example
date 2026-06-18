@@ -1,0 +1,11 @@
+gridmetrics:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: gridmetrics_dev
+      schema: gold
+      host: your-databricks-workspace-url
+      http_path: your-sql-warehouse-http-path
+      token: your-token
+      threads: 4

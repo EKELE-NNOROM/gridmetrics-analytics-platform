@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: Certified sales fact table for completed orders.
+    meta:
+      owner: analytics_engineering
+      certification: certified
+      data_product: revenue_analytics
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests: [not_null, unique]
+      - name: customer_id
+        description: Customer identifier.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+      - name: product_id
+        description: Product identifier.
+        tests: [not_null]
+      - name: revenue
+        description: Completed order revenue.
+        tests: [not_null]
+      - name: gross_margin
+        description: Revenue less product cost.
+
+  - name: dim_customer
+    description: Certified customer dimension for analytics.
+    meta:
+      owner: analytics_engineering
+      certification: certified
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: region
+        tests:
+          - accepted_values:
+              values: ['north', 'south', 'east', 'west', 'central']
+
+  - name: fct_device_uptime
+    description: Certified device uptime fact table.
+    meta:
+      owner: analytics_engineering
+      certification: certified
+    columns:
+      - name: device_id
+        tests: [not_null]
+      - name: event_date
+        tests: [not_null]
+      - name: uptime_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: 'between 0 and 1'
