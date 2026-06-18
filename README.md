@@ -114,7 +114,11 @@ Airflow
 
 ## CI/CD
 
-**dbt CI** runs on **pull requests** that change dbt models or project config (`dbt deps`, `dbt parse`, `dbt compile`).
+**dbt CI** runs `dbt deps`, `dbt parse`, and `dbt compile` on:
+
+- **pull requests** that change dbt models or project config (primary gate before merge)
+- **pushes to `main`** (post-merge verification when the same paths change)
+- **manual run:** Actions → **dbt CI** → **Run workflow**
 
 Workflow: [.github/workflows/dbt_ci.yml](.github/workflows/dbt_ci.yml)
 
@@ -130,7 +134,7 @@ git commit -m "Describe your change"
 git push -u origin feature/my-change
 ```
 
-Then open a pull request on GitHub. Direct pushes to `main` do not trigger CI.
+Then open a pull request on GitHub.
 
 ## Key capabilities
 

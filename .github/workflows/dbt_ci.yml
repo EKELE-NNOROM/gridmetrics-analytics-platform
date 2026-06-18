@@ -1,6 +1,14 @@
 name: dbt CI
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'gridmetrics_analytics_platform/models/**'
+      - 'gridmetrics_analytics_platform/dbt_project.yml'
+      - 'gridmetrics_analytics_platform/packages.yml'
+      - 'gridmetrics_analytics_platform/requirements.txt'
+      - '.github/workflows/dbt_ci.yml'
   pull_request:
     paths:
       - 'gridmetrics_analytics_platform/models/**'
@@ -8,6 +16,7 @@ on:
       - 'gridmetrics_analytics_platform/packages.yml'
       - 'gridmetrics_analytics_platform/requirements.txt'
       - '.github/workflows/dbt_ci.yml'
+  workflow_dispatch:
 
 jobs:
   dbt-validate:
