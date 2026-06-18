@@ -1,6 +1,15 @@
--- Lineage demo.
--- Run these as Databricks SQL or through a Databricks job against Unity Catalog tables.
--- Unity Catalog lineage will show table and column dependencies across these operations.
+-- =============================================================================
+-- 03_lineage_demo.sql
+-- Purpose: STANDALONE DEMO ONLY — illustrates Unity Catalog lineage in the UI
+-- Run:     Only for learning/demos. Do NOT run in the production pipeline.
+--
+-- Conflicts with:
+--   - databricks/notebooks/bronze_to_silver.py  (also builds silver.stg_sales_orders)
+--   - dbt models/gold/fct_sales.sql             (also builds gold.fct_sales)
+--   - dbt models/semantic/metric_views.sql      (similar semantic output)
+--
+-- If you use dbt + the notebook, skip this file entirely.
+-- =============================================================================
 
 CREATE OR REPLACE TABLE gridmetrics_dev.silver.stg_sales_orders AS
 SELECT

@@ -44,6 +44,11 @@ SET TAGS ('layer' = 'silver', 'domain' = 'sales', 'owner' = 'analytics_engineeri
 """)
 
 spark.sql(f"""
+ALTER TABLE {SILVER}.stg_sales_orders
+ALTER COLUMN order_id SET TAGS ('policy_anchor' = 'true')
+""")
+
+spark.sql(f"""
 COMMENT ON TABLE {SILVER}.stg_sales_orders IS
 'Silver standardized sales orders table. Deduplicated by order_id and normalized for downstream Gold models.'
 """)

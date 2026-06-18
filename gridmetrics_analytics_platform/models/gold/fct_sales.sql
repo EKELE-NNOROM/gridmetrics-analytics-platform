@@ -2,7 +2,8 @@
     materialized='table',
     tags=['gold', 'certified_candidate', 'sales'],
     post_hook=[
-      "ALTER TABLE {{ this }} SET TAGS ('certification' = 'certified', 'domain' = 'sales', 'owner' = 'analytics_engineering', 'data_product' = 'revenue_analytics')",
+      "ALTER TABLE {{ this }} SET TAGS ('certification' = 'certified', 'domain' = 'sales', 'owner' = 'analytics_engineering', 'data_product' = 'revenue_analytics', 'pii' = 'false')",
+      "ALTER TABLE {{ this }} ALTER COLUMN order_id SET TAGS ('policy_anchor' = 'true', 'pii' = 'false')",
       "COMMENT ON TABLE {{ this }} IS 'CERTIFIED: Official sales fact table for completed orders, revenue, product cost, and gross margin.'"
     ]
 ) }}

@@ -28,10 +28,11 @@ models:
         description: Revenue less product cost.
 
   - name: dim_customer
-    description: Certified customer dimension for analytics.
+    description: Certified customer dimension. Contains PII (customer_name); restricted access.
     meta:
       owner: analytics_engineering
       certification: certified
+      pii: restricted
     columns:
       - name: customer_id
         tests: [not_null, unique]
@@ -39,6 +40,16 @@ models:
         tests:
           - accepted_values:
               values: ['north', 'south', 'east', 'west', 'central']
+
+  - name: dim_customer_analyst
+    description: Analyst-safe customer dimension without PII columns. Default for BI users.
+    meta:
+      owner: analytics_engineering
+      certification: certified
+      pii: false
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
 
   - name: fct_device_uptime
     description: Certified device uptime fact table.

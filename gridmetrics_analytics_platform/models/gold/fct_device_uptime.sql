@@ -2,7 +2,8 @@
     materialized='table',
     tags=['gold', 'certified_candidate', 'operations'],
     post_hook=[
-      "ALTER TABLE {{ this }} SET TAGS ('certification' = 'certified', 'domain' = 'operations', 'owner' = 'analytics_engineering', 'data_product' = 'device_reliability')",
+      "ALTER TABLE {{ this }} SET TAGS ('certification' = 'certified', 'domain' = 'operations', 'owner' = 'analytics_engineering', 'data_product' = 'device_reliability', 'pii' = 'false')",
+      "ALTER TABLE {{ this }} ALTER COLUMN device_id SET TAGS ('policy_anchor' = 'true', 'pii' = 'false')",
       "COMMENT ON TABLE {{ this }} IS 'CERTIFIED: Official daily device uptime fact table.'"
     ]
 ) }}
